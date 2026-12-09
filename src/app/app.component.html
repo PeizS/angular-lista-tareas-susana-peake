@@ -1,24 +1,45 @@
+<header class="capcalera">
+  <div class="capcalera-contingut">
+    <a class="marca" routerLink="/tasques">Gestor de Tasques</a>
+
+    <nav class="navegacio-principal" aria-label="Navegació principal">
+      <a
+        routerLink="/tasques"
+        routerLinkActive="actiu"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Llistat de tasques
+      </a>
+      <a routerLink="/estadistiques" routerLinkActive="actiu">
+        Estadístiques
+      </a>
+      <a routerLink="/admin" routerLinkActive="actiu">
+        Administració
+      </a>
+      <a routerLink="/login" routerLinkActive="actiu">
+        Inici de sessió
+      </a>
+    </nav>
+  </div>
+</header>
+
+@if (molles().length > 1) {
+  <nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+    <ol>
+      @for (molla of molles(); track molla.url; let ultim = $last) {
+        <li>
+          @if (!ultim) {
+            <a [routerLink]="molla.url">{{ molla.etiqueta }}</a>
+            <span class="separador" aria-hidden="true">/</span>
+          } @else {
+            <span aria-current="page">{{ molla.etiqueta }}</span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}
+
 <main class="main" id="contingut-principal">
-  <section class="intro">
-    <a href="#contingut-principal" class="salt-contingut">Salt al contingut principal</a>
-    <h1>{{ nomApp }}</h1>
-    <p>Aplicació creada per Susana Peake Izquierdo. Aquest projecte consisteix en una aplicacio web de llista de tasques personalitzada.</p>
-  </section>
-
-  <app-llista-page />
-
-  <section class="card">
-    <h2>Dades del projecte</h2>
-    <p>Estat: En desenvolupament</p>
-    <p>Framework: Angular 22</p>
-  </section>
-
-  <aside class="nota">
-    <p>Projecte en desenvolupament...</p>
-  </aside>
-
-  <section class="text">
-    <p>Projecte base llest</p>
-    <p>Data: 12/10/2026</p>
-  </section>
+  <router-outlet />
 </main>
