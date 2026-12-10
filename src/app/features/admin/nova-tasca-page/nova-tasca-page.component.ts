@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
-  imports: [],
   selector: 'app-nova-tasca-page',
-  styleUrl: './nova-tasca-page.component.scss',
+  imports: [RouterLink],
   templateUrl: './nova-tasca-page.component.html',
+  styleUrl: './nova-tasca-page.component.scss',
 })
-export class NovaTascaPageComponent {}
+export class NovaTascaPageComponent {
+  private readonly router = inject(Router);
+  readonly auth = inject(AuthService);
+
+  vesAlLlistat(): void {
+    this.router.navigate(['/tasques']);
+  }
+}

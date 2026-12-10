@@ -1,1 +1,22 @@
-<p>pagina extra pere crear una nova tasca amb Credencials!</p>
+<section class="admin">
+    <h2>Administració de tasques · Nova tasca</h2>
+  
+    @if (auth.usuari(); as usuari) {
+      <p>
+        Sessió iniciada com a <strong>{{ usuari.nom }}</strong> (rol: {{ usuari.rol }}).
+      </p>
+    }
+  
+    <p>
+      Secció protegida per <code>authGuard</code> i carregada de forma <em>lazy</em> des de <code>ADMIN_ROUTES</code>.
+    </p>
+  
+    <p class="accions">
+      <button type="button" (click)="vesAlLlistat()">
+        Torna al llistat de tasques
+      </button>
+      <a routerLink="/tasques">
+        o torna amb un enllaç
+      </a>
+    </p>
+  </section>

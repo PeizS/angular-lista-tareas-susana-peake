@@ -1,0 +1,1 @@
+var t=[{path:`nou`,loadComponent:()=>import(`./chunk-BTZmOCx2.js`).then(o=>o.NovaTascaPageComponent),data:{breadcrumb:`Nova tasca`}},{path:``,redirectTo:`nou`,pathMatch:`full`}];export{t as ADMIN_ROUTES};

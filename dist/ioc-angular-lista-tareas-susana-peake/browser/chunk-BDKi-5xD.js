@@ -1,0 +1,1 @@
+import{D as Nv,V as Xd,y as Jd,yt as wy}from"./main-LN25E7SW.js";var p=class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=wy({type:t,selectors:[[`app-ajustos-page`]],decls:2,vars:0,template:function(e,i){e&1&&(Jd(0,`p`),Nv(1,`ajustos-page works!`),Xd())},encapsulation:2})};export{p as AjustosPageComponent};
