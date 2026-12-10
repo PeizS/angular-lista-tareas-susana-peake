@@ -110,8 +110,30 @@ Aplicació web desenvolupada amb Angular per gestionar i cercar tasques de maner
   - `Chores`: gestió reactiva amb `signal`, `Subject` + `switchMap`, peticions `GET` i `POST` a `/tareas`, control d'estats (`inicial`, `carregant`, `exit`, `error`) i mètode `reintentar()`.
   - `HistorialCerquesService`: persistència de les darreres 8 cerques a `localStorage` amb `signal` i protecció `try/catch`.
 - **Formularis i Validació (`src/app/components/formulari-cerca/`, `src/app/validadors/`):** Formulari reactiu (`FormGroup`) amb validació síncrona (`Validators.minLength(3)`) i validador asíncron (`termeAmbResultatsValidator` amb `timer(400)` i `switchMap`).
+#
+
+
+
 
 # EAC4
-#
+#### Comandes principals
+- Instal·lar dependències i Angular CDK: `npm install` / `npm install @angular/cdk@22`
+- Servidor de desenvolupament: `ng serve`
+- Compilació del projecte: `ng build`
+
+### Mapa de rutes i ruta protegida
+- `/tasques` (`LlistaPageComponent`, *lazy* amb `loadComponent`): llistat principal, filtres, cerca (`terme`, `categoria`) i navegació a detall.
+- `/tasques/:id` (`DetallPageComponent`, *lazy* amb `loadComponent`): vista de detall i pestanyes via `queryParams` (`tab`).
+- `/login` (`LoginPageComponent`, *lazy* amb `loadComponent`): autenticació simulada amb `AuthService` (`signals` + `localStorage` sota `tasques-usuari`) i redirecció a `returnUrl`.
+- `/ajustos` (`AjustosPageComponent`, *lazy* amb `loadComponent`): configuració de l'aplicació.
+- `/admin` (`loadChildren` cap a `ADMIN_ROUTES`, protegida amb `authGuard` / `CanActivateFn`): secció d'administració. Si l'usuari no està autenticat, redirigeix a `/login?returnUrl=/admin`.
+- `**`: ruta comodí que redirigeix a `/tasques`.
+
+### Decisions de rendiment i evidències del build
+- **Estratègia `OnPush`:** declarada explícitament a `TarjetaTarea` i `LlistaTasquesComponent` per fer visible la decisió (ja per defecte a Angular 22), recolzada en components presentacionals i actualitzacions per referència.
+- **Virtualització amb Angular CDK:** ús de `ScrollingModule` (`<cdk-virtual-scroll-viewport>` amb `[itemSize]` i `*cdkVirtualFor` amb `trackBy`) a `LlistaTasquesComponent` per renderitzar només els elements visibles dins del *viewport*.
+- **Diferiment amb `@defer` i *preloading*:** ús de `@defer (on viewport)` amb `@placeholder` i `@loading` per al resum de tasques, `loadComponent` / `loadChildren` a les rutes i `withPreloading(PreloadAllModules)` amb `withComponentInputBinding()` a `app.config.ts`.
+- **Mida inicial del `ng build`:** `288.40 kB` (`78.48 kB` de mida estimada de transferència): `main-LN25E7SW.js` (`288.30 kB`) i `styles-4RWYE4XO.css` (`92 bytes`).
+- ***Chunks lazy* generats:** `llista-page-component` (`13.65 kB`), `detall-page-component` (`5.34 kB`), `login-page-component` (`3.70 kB`), `nova-tasca-page-component` (`1.25 kB`), `ajustos-page-component` (`321 bytes`), `admin-routes` (`204 bytes`) i els *chunks* associats (`40.55 kB` i `2.69 kB`).
 # Documentació de login
 -L'autenticació és simulada, admet qualsevol nom de 3 o més caràcters i utilitza la contrasenya fixa ioc2026

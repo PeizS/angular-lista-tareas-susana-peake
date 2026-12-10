@@ -1,55 +1,55 @@
 {
-  "hash": "d14db86f",
+  "hash": "0afd61fe",
   "configHash": "896c1565",
-  "lockfileHash": "b99a3c75",
-  "browserHash": "7b84c981",
+  "lockfileHash": "deca1b6f",
+  "browserHash": "1bf2dc0a",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "ac0cce69",
+      "fileHash": "8b8171ad",
       "needsInterop": false
     },
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "39be7b93",
+      "fileHash": "e6541cc3",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "e3b9a50e",
+      "fileHash": "c0f51983",
       "needsInterop": false
     },
     "@angular/core/rxjs-interop": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
       "file": "@angular_core_rxjs-interop.js",
-      "fileHash": "3210b00b",
+      "fileHash": "33d821f4",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "057045a4",
+      "fileHash": "b5dd3ac2",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "df90eb37",
+      "fileHash": "a38b59b1",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "c3db6ab2",
+      "fileHash": "32aeed02",
       "needsInterop": false
     },
     "rxjs": {
       "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
       "file": "rxjs.js",
-      "fileHash": "b47ad8ee",
+      "fileHash": "aea1c28c",
       "needsInterop": false
     }
   },

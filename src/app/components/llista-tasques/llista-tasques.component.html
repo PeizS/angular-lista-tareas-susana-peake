@@ -1,0 +1,39 @@
+<p class="resum">
+    {{ tasques.length }} tasques
+  </p>
+  
+  <cdk-virtual-scroll-viewport
+    [itemSize]="alcadaFila"
+    class="viewport"
+    aria-label="Llistat de tasques"
+  >
+    <article
+      *cdkVirtualFor="let tasca of tasques; trackBy: trackById"
+      class="fila"
+    >
+      <div class="info">
+        <h3>
+          {{ tasca.nom }}
+          @if (tasca.esImportant) {
+            <span> · Important</span>
+          }
+        </h3>
+        <p>
+          {{ tasca.categoria }} · Estat: {{ tasca.estat }} · {{ tasca.horesEstimades }}h · Límit: {{ tasca.dataLimit | date:'dd/MM/yyyy' }}
+        </p>
+      </div>
+  
+      <button
+        type="button"
+        (click)="selecciona.emit(tasca)"
+      >
+        Veure detall
+      </button>
+    </article>
+  </cdk-virtual-scroll-viewport>
+  
+  @if (tasques.length === 0) {
+    <p class="buit" role="status">
+      No s'ha trobat cap tasca amb aquests criteris.
+    </p>
+  }

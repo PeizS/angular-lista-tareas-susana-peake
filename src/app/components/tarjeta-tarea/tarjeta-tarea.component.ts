@@ -1,5 +1,4 @@
-import { Component,Input } from '@angular/core';
-import { Tasca } from '../../models/tasca.model';
+import { ChangeDetectionStrategy,Component,Input } from '@angular/core';
 import { Categoria } from '../categoria/categoria.component';
 import { ElementTasca } from '../../models/element.model';
 

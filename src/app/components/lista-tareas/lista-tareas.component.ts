@@ -1,12 +1,13 @@
 import { Component,OnInit,inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TarjetaTarea } from '../tarjeta-tarea/tarjeta-tarea.component';
 import { FiltroTareas,FiltresTasca } from '../filtro-tareas/filtro-tareas.component';
 import { ElementTasca } from '../../models/element.model';
 import { Chores } from '../../services/chores.service';
+import { LlistaTasquesComponent } from '../llista-tasques/llista-tasques.component';
+import { ResumTasques } from '../resum-tasques/resum-tasques.component';
 
 @Component({
-  imports: [TarjetaTarea,FiltroTareas,CommonModule],
+  imports: [FiltroTareas,CommonModule,LlistaTasquesComponent,ResumTasques],
   selector: 'app-lista-tareas',
   styleUrl: './lista-tareas.component.scss',
   templateUrl: './lista-tareas.component.html',
