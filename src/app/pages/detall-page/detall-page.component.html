@@ -1,1 +1,65 @@
-<p>detall-page works!</p>
+@if (estat().carregant) {
+    <p role="status">Carregant tasca...</p>
+  } @else if (estat().tasca; as tasca) {
+    <article class="detall">
+      <header class="detall-capcalera">
+        <h2>{{ tasca.nom }}</h2>
+        <span class="categoria">{{ tasca.categoria }}</span>
+      </header>
+  
+      <nav class="pestanyes" aria-label="Seccions del detall">
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: 'descripcio' }"
+          queryParamsHandling="merge"
+          [class.activa]="pestanya() === 'descripcio'"
+        >
+          Descripció
+        </a>
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: 'seguiment' }"
+          queryParamsHandling="merge"
+          [class.activa]="pestanya() === 'seguiment'"
+        >
+          Estat i seguiment
+        </a>
+      </nav>
+  
+      @switch (pestanya()) {
+        @case ('seguiment') {
+          <dl>
+            <dt>Estat actual</dt>
+            <dd [class.urgent]="tasca.estat === 'Pendent'">{{ tasca.estat }}</dd>
+  
+            <dt>Data límit</dt>
+            <dd>{{ tasca.dataLimit | date:'dd/MM/yyyy' }}</dd>
+  
+            <dt>Categoria</dt>
+            <dd>{{ tasca.categoria }}</dd>
+          </dl>
+        }
+        @default {
+          <p>{{ tasca.descripcio }}</p>
+        }
+      }
+  
+      <div class="accions">
+        <button
+          type="button"
+          (click)="canviaPestanya(pestanya() === 'seguiment' ? 'descripcio' : 'seguiment')"
+        >
+          Canvia de pestanya
+        </button>
+        <button type="button" class="secundari" (click)="tornaAlLlistat()">
+          Torna al llistat
+        </button>
+      </div>
+    </article>
+  } @else {
+    <section class="detall">
+      <h2>Tasca no trobada</h2>
+      <p>{{ estat().error }}</p>
+      <a routerLink="/tasques">Torna al llistat</a>
+    </section>
+  }

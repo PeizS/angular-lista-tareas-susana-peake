@@ -1,7 +1,7 @@
 <div class="llista-page">
     <header class="page-header">
       <h1>Llistat de Tasques</h1>
-      <app-formulari-cerca (cercaEnviada)="onCerca($event)" />
+      <app-formulari-cerca [valorsInicials]="criterisInicials"(cercaEnviada)="onCerca($event)"/>
     </header>
   
     @switch (choresService.estat().estat) {
@@ -38,6 +38,10 @@
               <p><strong>Data límit:</strong> {{ tasca.dataLimit | date:'dd/MM/yyyy' }}</p>
               <p><strong>Estat:</strong> {{ tasca.estat }} · {{ tasca.horesEstimades }}h</p>
               <p><strong>Important:</strong> {{ tasca.esImportant ? 'Sí' : 'No' }}</p>
+              <!--boto de veure detall,recent afegit-->
+              <button type="button" (click)="veureDetall(tasca)">
+                Veure detall
+              </button>
             </article>
           } @empty {
             <p>No s'ha trobat cap tasca.</p>

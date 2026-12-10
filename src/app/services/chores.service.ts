@@ -146,4 +146,10 @@ export class Chores {
       catchError(() => of(0))
     );
   }
+  /** Una tasca pel seu identificador (GET /tareas/:id) */
+obtenirPerId(id: string): Observable<ElementTasca> {
+  return this.http.get<TascaApiResponse>(`${this.apiUrl}/${id}`).pipe(
+    map(adaptarTascaApi)
+  );
+}
 }

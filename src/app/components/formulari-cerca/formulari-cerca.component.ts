@@ -5,6 +5,9 @@ import { Chores, CriterisCerca } from '../../services/chores.service';
 import { HistorialCerquesService } from '../../services/historial-cerques.service';
 import { CercaDesada } from '../../models/element.model';
 import { termeAmbResultatsValidator } from '../../validadors/terme-amb-resultats.validator';
+import { Input } from '@angular/core';
+
+
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -28,6 +31,12 @@ export class FormulariCercaComponent {
     }),
     categoria: new FormControl('', { nonNullable: true }),
   });
+
+
+  @Input() set valorsInicials(criteris: CriterisCerca | undefined) {
+    if (criteris) {
+      this.formulari.patchValue(criteris, { emitEvent: false });
+    }}
 
   /** Enviament explícit (botó o tecla Retorn) */
   enviar(): void {
@@ -71,4 +80,6 @@ export class FormulariCercaComponent {
     }
     return '';
   }
+
+  
 }
