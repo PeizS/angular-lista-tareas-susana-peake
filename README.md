@@ -111,3 +111,7 @@ Aplicació web desenvolupada amb Angular per gestionar i cercar tasques de maner
   - `HistorialCerquesService`: persistència de les darreres 8 cerques a `localStorage` amb `signal` i protecció `try/catch`.
 - **Formularis i Validació (`src/app/components/formulari-cerca/`, `src/app/validadors/`):** Formulari reactiu (`FormGroup`) amb validació síncrona (`Validators.minLength(3)`) i validador asíncron (`termeAmbResultatsValidator` amb `timer(400)` i `switchMap`).
 
+# EAC4
+#
+# Documentació de login
+-L'autenticació és simulada, admet qualsevol nom de 3 o més caràcters i utilitza la contrasenya fixa ioc2026

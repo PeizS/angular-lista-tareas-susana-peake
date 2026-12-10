@@ -3,7 +3,7 @@ import { LlistaPageComponent } from './pages/llista-page/llista-page.component';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 
-//import { AuthService } from './src/app/services/auth.service';
+import { AuthService } from './services/auth.service';
 
 interface Molla {
   etiqueta: string;
@@ -24,7 +24,7 @@ interface Molla {
 export class AppComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
- // readonly auth = inject(AuthService);   // secció 5; fins llavors, comenteu aquesta línia i el seu ús a la plantilla
+ readonly auth = inject(AuthService);   // secció 5; fins llavors, comenteu aquesta línia i el seu ús a la plantilla
 
   readonly molles = signal<Molla[]>([]);
 
